@@ -22,7 +22,7 @@
 ```
 
 ## Social share
-ListingPro: local e-commerce listing copy studio, $24 once, zero upload.
+ListingPro: local e-commerce listing copy studio, $24 once, local-first.
 
 ## Differentiator
 One-time price + local-first listing drafts + BYOK multi-tone, multi-language copy.
