@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Generate marketplace-ready listing copy (title, benefit bullets, description) in your chosen tone and language with your own Gemini key. Save A/B variants locally and export CSV/text. No servers, no accounts, no telemetry." />
+  <title>ListingPro — Local e-commerce listing copy studio</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.svg" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body data-theme="light">
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon-44.svg" alt="" width="28" height="28" />
+      <div>
+        <h1>ListingPro</h1>
+        <p class="tagline">Local e-commerce listing copy studio</p>
+      </div>
+    </div>
+    <nav id="nav"></nav>
+  </header>
+
+  <main id="module-mount"></main>
+
+  <footer>
+    <p class="muted">ListingPro — Local e-commerce listing copy studio. All data stays on your device.</p>
+  </footer>
+
+  <script>window.PRODUCT_CONFIG = {
+  "name": "ListingPro",
+  "modules": [
+    "db",
+    "stats",
+    "csv-export",
+    "gemini-extract",
+    "settings",
+    "limit",
+    "listing"
+  ],
+  "primaryTab": "listing",
+  "modulesCfg": {
+    "db": {
+      "name": "listingpro",
+      "version": 1,
+      "stores": [
+        {
+          "name": "listings",
+          "keyPath": "id",
+          "autoIncrement": true,
+          "indexes": [
+            { "name": "platform", "keyPath": "platform" },
+            { "name": "createdAt", "keyPath": "createdAt" }
+          ]
+        }
+      ]
+    },
+    "stats": {
+      "source": "listings",
+      "metrics": [
+        { "key": "count", "label": "Listings", "op": "count" }
+      ],
+      "table": { "title": "By platform", "columns": ["Platform", "Count"], "rows": "cat", "groupBy": "platform", "sumField": "id" }
+    },
+    "csv-export": {
+      "columns": ["product", "platform", "tone", "language", "title", "bullets", "description", "createdAt"],
+      "source": "listings",
+      "fileName": "listingpro-listings.csv",
+      "jsonFileName": "listingpro-listings.json"
+    },
+    "settings": {
+      "storageKey": "listingpro_ai_key",
+      "providers": [
+        { "id": "gemini", "label": "Gemini", "supported": true },
+        { "id": "openai", "label": "OpenAI", "supported": false },
+        { "id": "anthropic", "label": "Anthropic", "supported": false }
+      ]
+    },
+    "limit": { "prefix": "listingpro_ai_", "max": 20 }
+  },
+  "ai": {
+    "prompt": "You are a JSON-returning assistant. Follow the instruction and respond with JSON only.",
+    "required": ["title", "description"],
+    "mock": {
+      "title": "Insulated Water Bottle — Everyday favorite",
+      "bullets": ["Keeps drinks cold 24h", "Leak-proof lid", "BPA-free steel", "Easy to clean", "Great value"],
+      "description": "Meet Insulated Water Bottle. Keeps drinks cold 24h. Designed with professional care for outdoor commuters."
+    }
+  },
+  "about": {
+    "name": "ListingPro",
+    "body": "<p>ListingPro is a local listing copy studio for e-commerce sellers. Enter product details, pick a platform (Amazon, Etsy, Shopify), tone and language, and generate title + benefit bullets + description with AI (your own key). Save A/B variants locally, then copy or export CSV/text. No servers, no accounts, no telemetry — your listings stay on your device.</p><h3>AI</h3><p>Listing copy uses a bring-your-own-key model: requests go directly from your browser to Gemini. We are not in the middle, we do not store your key, and your key is held only for the session.</p><h3>Limits</h3><p>Free plan allows up to 5 manual listings and 20 AI listings per month (soft limit). Pro removes the limits.</p><h3>Scope</h3><p>v1 is a pure copy generator. It does not include a keyword database and does not publish to marketplaces — you paste the finished copy into your seller tools.</p>"
+  },
+  "vendorFsrs": false
+};
+</script>
+  <script type="module" src="js/boot.js"></script>
+</body>
+</html>

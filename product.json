@@ -1,0 +1,53 @@
+{
+  "name": "ListingPro",
+  "shortName": "ListingPro",
+  "tagline": "Local e-commerce listing copy studio",
+  "description": "Enter product details and generate marketplace-ready listing copy (title, benefit bullets, description) in your chosen tone and language with your own Gemini key. Save A/B variants locally and export CSV/text. No servers, no accounts, no telemetry.",
+  "theme": "#0f766e",
+  "category": "Productivity",
+  "price": "24",
+  "currency": "USD",
+  "platforms": ["PWA", "Microsoft Store"],
+  "iconShape": "doc",
+  "free": { "text": "Manual listings (up to 5/month) + AI listing copy (up to 20/month)", "aiLimit": "up to 20 AI listings per month" },
+  "pro": { "text": "Everything in Free, no monthly limits", "price": "$24 once" },
+  "features": [
+    "Product details input: name, features, audience",
+    "Platform templates: Amazon, Etsy, Shopify website",
+    "Tone options: Professional, Playful, Premium, Minimal",
+    "Language options: English, German, French, Spanish",
+    "AI title + benefit bullets + description with your own Gemini key",
+    "A/B variants, local IndexedDB storage, CSV/text export"
+  ],
+  "facts": [
+    { "label": "Storage", "value": "100% on-device (IndexedDB), zero upload" },
+    { "label": "AI", "value": "Bring-your-own-key Gemini — we are not in the middle" },
+    { "label": "Export", "value": "CSV + text" },
+    { "label": "Price", "value": "$24 one-time (Pro); Free tier with soft monthly limits" },
+    { "label": "Privacy", "value": "No servers, no accounts, no telemetry" }
+  ],
+  "comparison": {
+    "title": "ListingPro vs listing SaaS",
+    "headers": ["ListingPro", "Listing SaaS"],
+    "rows": [
+      ["$24 once", "$20–40+/month subscription"],
+      ["Pure copy generation, local", "Keyword database + competitor analytics"],
+      ["Works offline with your key", "Cloud account required"]
+    ]
+  },
+  "faq": [
+    { "q": "Does it include keyword data?", "a": "No. v1 is a pure copy generator. It writes title, bullets and description from your product details. No keyword database and no marketplace publishing." },
+    { "q": "Where are my listings stored?", "a": "On your device in IndexedDB. Nothing is uploaded and listings never leave your device." },
+    { "q": "Does it use AI?", "a": "Yes — listing copy with your own Gemini key. Requests go directly from your browser to Google; we are not in the middle." },
+    { "q": "What does Pro cost?", "a": "$24 one-time, no subscription." }
+  ],
+  "differentiator": "One-time price + local-first listing drafts + BYOK multi-tone, multi-language copy.",
+  "keywords": ["listing", "ecommerce", "amazon", "etsy", "shopify", "copy", "product", "ai copy", "local", "privacy"],
+  "jsonldType": "SoftwareApplication",
+  "social": "ListingPro: local e-commerce listing copy studio, $24 once, zero upload.",
+  "ai": "Google Gemini (bring your own key)",
+  "crossLinks": [
+    { "name": "ShotSmith (e-commerce image studio)", "url": "", "note": "link added at release" },
+    { "name": "Listing template (Notion)", "url": "", "note": "link added at release" }
+  ]
+}
