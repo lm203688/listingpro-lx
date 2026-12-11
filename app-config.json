@@ -1,6 +1,15 @@
 {
   "name": "ListingPro",
-  "modules": ["db", "stats", "csv-export", "gemini-extract", "settings", "limit", "listing"],
+  "modules": [
+    "pro",
+    "db",
+    "stats",
+    "csv-export",
+    "gemini-extract",
+    "settings",
+    "limit",
+    "listing"
+  ],
   "primaryTab": "listing",
   "modulesCfg": {
     "db": {
@@ -12,8 +21,14 @@
           "keyPath": "id",
           "autoIncrement": true,
           "indexes": [
-            { "name": "platform", "keyPath": "platform" },
-            { "name": "createdAt", "keyPath": "createdAt" }
+            {
+              "name": "platform",
+              "keyPath": "platform"
+            },
+            {
+              "name": "createdAt",
+              "keyPath": "createdAt"
+            }
           ]
         }
       ]
@@ -21,12 +36,34 @@
     "stats": {
       "source": "listings",
       "metrics": [
-        { "key": "count", "label": "Listings", "op": "count" }
+        {
+          "key": "count",
+          "label": "Listings",
+          "op": "count"
+        }
       ],
-      "table": { "title": "By platform", "columns": ["Platform", "Count"], "rows": "cat", "groupBy": "platform", "sumField": "id" }
+      "table": {
+        "title": "By platform",
+        "columns": [
+          "Platform",
+          "Count"
+        ],
+        "rows": "cat",
+        "groupBy": "platform",
+        "sumField": "id"
+      }
     },
     "csv-export": {
-      "columns": ["product", "platform", "tone", "language", "title", "bullets", "description", "createdAt"],
+      "columns": [
+        "product",
+        "platform",
+        "tone",
+        "language",
+        "title",
+        "bullets",
+        "description",
+        "createdAt"
+      ],
       "source": "listings",
       "fileName": "listingpro-listings.csv",
       "jsonFileName": "listingpro-listings.json"
@@ -34,19 +71,43 @@
     "settings": {
       "storageKey": "listingpro_ai_key",
       "providers": [
-        { "id": "gemini", "label": "Gemini", "supported": true },
-        { "id": "openai", "label": "OpenAI", "supported": false },
-        { "id": "anthropic", "label": "Anthropic", "supported": false }
+        {
+          "id": "gemini",
+          "label": "Gemini",
+          "supported": true
+        },
+        {
+          "id": "openai",
+          "label": "OpenAI",
+          "supported": false
+        },
+        {
+          "id": "anthropic",
+          "label": "Anthropic",
+          "supported": false
+        }
       ]
     },
-    "limit": { "prefix": "listingpro_ai_", "max": 20 }
+    "limit": {
+      "prefix": "listingpro_ai_",
+      "max": 20
+    }
   },
   "ai": {
     "prompt": "You are a JSON-returning assistant. Follow the instruction and respond with JSON only.",
-    "required": ["title", "description"],
+    "required": [
+      "title",
+      "description"
+    ],
     "mock": {
       "title": "Insulated Water Bottle — Everyday favorite",
-      "bullets": ["Keeps drinks cold 24h", "Leak-proof lid", "BPA-free steel", "Easy to clean", "Great value"],
+      "bullets": [
+        "Keeps drinks cold 24h",
+        "Leak-proof lid",
+        "BPA-free steel",
+        "Easy to clean",
+        "Great value"
+      ],
       "description": "Meet Insulated Water Bottle. Keeps drinks cold 24h. Designed with professional care for outdoor commuters."
     }
   },
@@ -54,5 +115,8 @@
     "name": "ListingPro",
     "body": "<p>ListingPro is a local listing copy studio for e-commerce sellers. Enter product details, pick a platform (Amazon, Etsy, Shopify), tone and language, and generate title + benefit bullets + description with AI (your own key). Save A/B variants locally, then copy or export CSV/text. No servers, no accounts, no telemetry — your listings stay on your device.</p><h3>AI</h3><p>Listing copy uses a bring-your-own-key model: requests go directly from your browser to Gemini. We are not in the middle, we do not store your key, and your key is held only for the session.</p><h3>Limits</h3><p>Free plan allows up to 5 manual listings and 20 AI listings per month (soft limit). Pro removes the limits.</p><h3>Scope</h3><p>v1 is a pure copy generator. It does not include a keyword database and does not publish to marketplaces — you paste the finished copy into your seller tools.</p>"
   },
-  "vendorFsrs": false
+  "vendorFsrs": false,
+  "buyoutLink": "https://snapmark-t3-checkout.pages.dev/?priceId=pri_01m9h8nm10q98arfehjdzdz6pk",
+  "proKey": "listingpro",
+  "proPrice": "$24"
 }
